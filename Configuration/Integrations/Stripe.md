@@ -16,7 +16,7 @@ Stripe account and configure the payment products.
 4. Copy this key to the module configuration:
     * **Field**: `Stripe Secret Key`
 
-> [!WARNING]
+> [!CAUTION]
 > Never share your Secret Key. Ensure you are using Test keys for development and Live keys for production.
 
 ## 2. Webhook Setup

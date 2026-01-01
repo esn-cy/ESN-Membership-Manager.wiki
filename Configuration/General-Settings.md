@@ -9,14 +9,12 @@ features, set up email communication defaults, and configure basic display optio
 
 Control which integrations are active on your site. Enabling these switches will reveal additional configuration tabs.
 
-* **Enable Weeztix Integration**: Activates the [Weeztix](../Configuration/Integrations/Weeztix) tab for syncing
-  ESNcards with the Weeztix ticketing platform.
-* **Enable Google Sheets Integration**: Activates
-  the [Google Sheets](../Configuration/Integrations/Google/Google-Sheets) settings to sync membership data to a
-  spreadsheet.
-* **Enable Google Wallet Integration**: Activates
-  the [Google Wallet](../Configuration/Integrations/Google/Google-Wallet) settings to allow members to add their cards
-  to Android phones.
+* **Enable Weeztix Integration**: Activates the [Weeztix](Weeztix) tab for syncing ESNcards with the Weeztix ticketing
+  platform.
+* **Enable Google Sheets Integration**: Activates the [Google Sheets](Google-Sheets) settings to sync membership data to
+  a spreadsheet.
+* **Enable Google Wallet Integration**: Activates the [Google Wallet](Google-Wallet) settings to allow members to add
+  their cards to Android phones.
 
 ## General Configuration
 
@@ -37,6 +35,6 @@ Configure the identity used when the system sends automated emails (e.g., approv
 
 Stripe configuration is required for the module to function, as it handles all ESNcard payments.
 
-### [Stripe Setup Guide](../Configuration/Integrations/Stripe)
+### [Stripe Setup Guide](Stripe)
 
 Comprehensive instructions for obtaining API keys, configuring Webhooks, and creating the necessary Products.

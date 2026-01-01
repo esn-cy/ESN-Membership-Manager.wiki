@@ -8,40 +8,39 @@ installing, configuring, and using the module to manage your ESN section's membe
 
 ## 🚀 Quick Start
 
-- **[Installation Guide](Installation/Guide)** - Requirements, dependencies, and step-by-step installation instructions.
-- **[Configuration](Configuration/General-Settings)** - Setting up Stripe, Google integrations, and module settings.
-- **[User Manual](User-Manual/Managing-Memberships)** - How to filter, sort, and manage memberships.
+- **[Installation Guide](Installation-Guide)** - Requirements, dependencies, and step-by-step installation instructions.
+- **[Configuration](General-Settings)** - Setting up Stripe, Google integrations, and module settings.
+- **[User Manual](Managing-Memberships)** - How to filter, sort, and manage memberships.
 
 ## 📖 Table of Contents
 
 ### Installation
 
-* [Installation Guide](Installation/Guide) - Getting the module running on your site.
+* [Installation Guide](Installation-Guide) - Getting the module running on your site.
 
 ### Configuration
 
-* [General Settings](Configuration/General-Settings) - Module configuration.
-* [Roles and Permissions](Configuration/Permissions) - Access control setup.
+* [General Settings](General-Settings) - Module configuration.
+* [Roles and Permissions](Permissions) - Access control setup.
 
 #### Integrations
 
-* [Stripe](Configuration/Integrations/Stripe)
-* [Weeztix](Configuration/Integrations/Weeztix)
-* [Google Sheets](Configuration/Integrations/Google/Google-Sheets)
-* [Google Wallet](Configuration/Integrations/Google/Google-Wallet)
+* [Stripe](Stripe)
+* [Weeztix](Weeztix)
+* [Google Sheets](Google-Sheets)
+* [Google Wallet](Google-Wallet)
 
 ### User Manual
 
-* [Managing Memberships](User-Manual/Managing-Memberships) - Filtering, sorting, and bulk operations.
-* [Review Workflow](User-Manual/Review-Workflow) - Approving and rejecting applications.
-* [The Scanner](User-Manual/Scanner) - Validating Free Passes and ESNcards at events.
-* [Free Passes](User-Manual/Free-Passes) - Understanding the digital token system.
+* [Free Passes](Free-Passes) - Understanding the digital token system.
+* [Managing Memberships](Managing-Memberships) - Filtering, sorting, and bulk operations.
+* [Review Workflow](Review-Workflow) - Approving and rejecting applications.
+* [Scanner](Scanner) - Validating Free Passes and ESNcards at events.
 
 ### Developer Guide
 
-* [Architecture](Developer-Guide/Architecture) - How the module is structured.
-* [API & Hooks](Developer-Guide/API) - Extending the module's functionality.
-* [Theming](Developer-Guide/Theming) - Customizing the look and feel.
+* [Architecture](Architecture) - How the module is structured.
+* [API & Hooks](API) - Extending the module's functionality.
 
 ## 🌟 Key Features
 
