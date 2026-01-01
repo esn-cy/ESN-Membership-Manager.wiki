@@ -38,13 +38,13 @@ Welcome to the documentation for the **ESN Membership Manager**. This wiki serve
 
 ## 🌟 Key Features
 
-| Feature | Description |
-| :--- | :--- |
-| **Membership Dashboard** | A centralized view to manage all applications with advanced filtering. |
-| **Interactive Review** | Streamlined process to approve/reject members with email notifications. |
-| **Digital Free Passes** | Automatically generated 32-char tokens acting as virtual membership cards. |
-| **GDPR Compliance** | Built-in GDPR compliance features. |
-| **Secure Documents** | Protected access to uploaded IDs and photos. |
+| Feature                  | Description                                                                |
+|:-------------------------|:---------------------------------------------------------------------------|
+| **Membership Dashboard** | A centralized view to manage all applications with advanced filtering.     |
+| **Interactive Review**   | Streamlined process to approve/reject members with email notifications.    |
+| **Digital Free Passes**  | Automatically generated 32-char tokens acting as virtual membership cards. |
+| **GDPR Compliance**      | Built-in GDPR compliance features.                                         |
+| **Secure Documents**     | Protected access to uploaded IDs and photos.                               |
 
 ## 🆘 Support
 
