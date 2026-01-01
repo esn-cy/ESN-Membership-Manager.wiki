@@ -7,10 +7,11 @@
     * *Integrations*
         * [Stripe](Stripe)
         * [Weeztix](Weeztix)
-        * [Google Sheets](Google-Sheets)
-        * [Google Wallet](Google-Wallet)
+        * **[Google Services](Google-General)**
+          * [Google Sheets](Google-Sheets)
+          * [Google Wallet](Google-Wallet)
 * **User Manual**
-    * [Free Passes](User-Manual/Free-Passes)
+    * [Free Passes](Free-Passes)
     * [Managing Memberships](Managing-Memberships)
     * [Review Workflow](Review-Workflow)
     * [Scanner](Scanner)
