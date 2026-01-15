@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img src="https://raw.githubusercontent.com/esn-cy/esn-membership-manager/main/assets/images/logo.svg" width="350" alt="ESN Membership Manager Logo"/><br>
+    <img src="https://raw.githubusercontent.com/esn-cy/ESN-Membership-Manager/master/assets/images/logo.svg" width="350" alt="ESN Membership Manager Logo"/><br>
     Welcome to the Wiki!
 </h1>
 
