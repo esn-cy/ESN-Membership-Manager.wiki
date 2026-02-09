@@ -10,6 +10,7 @@
         * **[Google Services](Google-General)**
           * [Google Sheets](Google-Sheets)
           * [Google Wallet](Google-Wallet)
+          * [Apple Wallet](Apple-Wallet)
 * **User Manual**
     * [Free Passes](Free-Passes)
     * [Managing Memberships](Managing-Memberships)

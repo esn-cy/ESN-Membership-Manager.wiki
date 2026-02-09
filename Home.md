@@ -29,6 +29,7 @@ installing, configuring, and using the module to manage your ESN section's membe
 * [Weeztix](Weeztix)
 * [Google Sheets](Google-Sheets)
 * [Google Wallet](Google-Wallet)
+* [Apple Wallet](Apple-Wallet)
 
 ### User Manual
 
