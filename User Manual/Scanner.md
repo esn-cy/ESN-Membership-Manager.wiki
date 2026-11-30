@@ -1,78 +1,94 @@
-# ESN Scanner: User Guide
+# Omnia Scanner: User Guide
 
-Welcome to the **ESN Scanner** app! This guide will walk you through setting up the app on your device and using it to
-validate ESNcards and event Free Passes during your events.
+The ESN Membership Manager supports validating **ESNcards**, **Free Passes**, and **Guest Passes** at events in two
+ways:
 
-## 1. First Launch & Permissions
+1. **Omnia Scanner Mobile App** (Recommended): Full-featured mobile app with rapid on-device barcode/QR/Aztec scanning,
+   Guest Pass redemption, card inventory management, status updates, and blacklisting.
+2. **Built-in Web Scanner** (`/memberships/scan`): Browser-based scanner for quick verification of ESNcards and Free
+   Passes without installing an app.
 
-When you open the ESN Scanner app for the very first time, it needs to be able to see what it's scanning.
+## Option A: Omnia Scanner Mobile App
 
-* **Camera Permission:** You will see a prompt asking for permission to use your device's camera.
-* **Action:** You **must grant this permission** for the app to function. Without camera access, the app cannot scan
-  barcodes or QR codes.
-* *Note: The app only uses the camera while you are actively on the scanning screen.*
+### 1. First Launch & Permissions
 
-## 2. Configuration (Settings Screen)
+When you open the Omnia Scanner app for the very first time, it requires camera access:
 
-Before you can start validating, you need to configure the app for your specific ESN Section.
+* **Camera Permission**: You **must grant this permission** so the app can scan ESNcard barcodes (`Code 128`), Free Pass
+  `QR` codes, and Guest Pass `Aztec` codes.
+* *Note: The app only uses the camera while you are actively on a scanning screen.*
+
+### 2. Configuration (Settings Screen)
+
+Before validating, configure the app for your ESN section:
 
 1. Tap the **Settings** icon to open the configuration menu.
-2. **Section Details:** You will see fields to enter your section's specific data:
-    * **Section Name:** (e.g., ESN Nicosia)
-    * **Section Code:** Your official section code.
-    * **Section Domain:** The domain where the ESN Membership Manager is hosted.
-    * **Spreadsheet ID:** The ID of the Google Sheet (if your section uses one).
-3. **Save:** Make sure to save these details so the app knows where to verify the scanned cards.
+2. **Section Details**:
+    * **Section Name**: (e.g., `ESN Nicosia`)
+    * **Section Code**: Your official ESN section code.
+    * **Section Domain**: The domain where the ESN Membership Manager is hosted.
+    * **Spreadsheet ID**: The ID of the Google Sheet (if your section uses one).
+3. **Save** your settings.
 
-## 3. Login
+### 3. Login
 
-To ensure security and access the validation database, you must log in with your account.
+1. On the Settings screen, tap **Login**.
+2. Your device's browser will open the OAuth2 login page on your Drupal site (using the
+   `omnia_scanner_esn_membership_manager` / `esn_scanner` scope).
+3. Log in with your Drupal account. Your granted module permissions are automatically embedded in the OAuth token,
+   determining which modes are available to you in the app.
 
-1. On the Settings screen, tap the **Login** button.
-2. This will securely **launch your device's web browser**, directing you to the ESN Membership Manager login page for
-   your section.
-3. Enter your credentials. Once authentication is successful, the browser will automatically redirect you back to the
-   ESN Scanner app, and you will be logged in and ready to scan.
+### 4. Using the Scanner
 
-## 4. Using the Scanner
+#### Camera Modes
 
-Once logged in and configured, you are ready to manage the door!
+Switch between operational modes using the navigation bar (available modes depend on your [Permissions](Permissions)):
 
-### Camera Screens
+##### 1. Scan Mode *(Requires `Scan Cards`)*
 
-On the side of this screen, you will find a navigation bar that lets you switch between different operational modes
-depending on your role and permissions.
+Point your camera at an **ESNcard barcode**, **Free Pass QR code**, or **Guest Pass Aztec code**:
 
-#### 1. Scan Mode
+* **ESNcards & Free Passes**:
+    * 🟢 **Valid (Green)**: Displays member photo, name, nationality, mobility status, expiry date, and last scan date.
+    * 🟡 **Inconsistent / Warning (Yellow)**: Highlights a mismatch; requires a quick manual check.
+    * 🔴 **Invalid / Blacklisted (Red)**: Explains why the code was rejected (e.g., not found, expired, or
+      `BLACKLISTED`). Do not grant entry.
+* **Guest Passes** (`GUEST...`):
+    * Displays the **guest's name**, the **referrer's name and mobility status**, approval date, and whether the pass
+      was already redeemed.
+    * **Check ID & Referrer**: Verify the guest's physical ID and confirm they arrived with their referrer.
+    * Scanning an unredeemed Guest Pass immediately marks it as **Redeemed** (and removes it from Google Wallet if
+      enabled).
 
-Simply point your camera at an ESNcard barcode or a Free Pass QR code. Keep the code within the frame on
-the screen. The app uses rapid on-device ML code detection, so you usually don't even need to press a button to
-capture it.
+##### 2. Card Management Modes
 
-* **Scan:** Point your camera at an ESNcard barcode or a Free Pass QR code to instantly verify if it's valid for entry.
-    * 🟢 **Valid (Green):** Show the member's details. Let them in!
-    * 🟡 **Inconsistent (Yellow):** Highlights a mismatch in data. Requires a quick manual check.
-    * 🔴 **Invalid (Red):** Explains exactly why the code was rejected. Do not grant entry.
+* **Add** *(`Manage ESNcard Numbers`)*: Scans a physical ESNcard barcode directly into the available inventory pool (and
+  automatically fulfills any backlogged applications).
+* **Mark as Paid** *(`Mark Application as Paid`)*: Marks an approved ESNcard application as `Paid` and assigns an
+  ESNcard number.
+* **Issue** *(`Issue Cards`)*: Marks an ESNcard as `Issued` (prepared/printed) and notifies the member that it is ready
+  for pickup.
+* **Deliver** *(`Deliver Cards`)*: Confirms the physical ESNcard has been handed over to the member.
 
-#### 2. Card Management Modes
+##### 3. Security Modes
 
-These modes are used to update the status of an ESNcard application during office hours or events.
+* **Blacklist** *(`Blacklist Application`)*: Immediately revokes a member's pass and flags it as `BLACKLISTED` for all
+  future scans.
 
-* **Add:** Adds a card to the cards available for sale.
-* **Mark as Paid:** Scan a user's code to manually mark their online ESNcard application as "Paid" in the system.
-* **Issue:** Scan to mark a card as "Issued" (the card has been created/printed but not yet handed over).
-* **Deliver:** Scan to confirm the physical card has been successfully "Delivered" into the hands of the student.
+#### The Register Screen
 
-#### 3. Security Modes
+If a student arrives without a pass and needs to apply:
 
-* **Blacklist:** Used strictly for security. Scan a pass to immediately revoke it and add it to the blacklist,
-  preventing it from being used for future entry.
+* Navigate to the **Register** tab to display a large **QR Code** linking directly to your section's online application
+  form (`/memberships/apply`).
 
-### The Register Screen
+## Option B: Built-in Web Scanner
 
-If a student arrives without an ESNcard but wants to apply for one, or needs to register for the event:
+**Path**: `/memberships/scan` *(Requires `Scan Cards` permission)*
 
-* Navigate to the **Register** tab.
-* This screen displays a large **QR Code**.
-* **Action:** Ask the student to scan this QR code with their own phone's camera. It will take them directly to your
-  section's online membership application form (based on the domain you entered in the Settings).
+For volunteers without the mobile app, the module includes a browser-based scanner:
+
+1. Navigate to `/memberships/scan` on a phone or laptop and grant camera permission.
+2. Scan any **ESNcard (`Code 128`)** or **Free Pass (`QR Code`)**.
+3. A modal displays the member's photo, name, nationality, mobility status, validity status (`Valid`, `Expired`, or
+   `Already Scanned` within the last 24 hours), expiry date, and last scan date.

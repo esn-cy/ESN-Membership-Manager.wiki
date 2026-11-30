@@ -6,13 +6,17 @@
     * [Permissions](Permissions)
     * *Integrations*
         * [Stripe](Stripe)
+        * [Didit](Didit)
         * [Weeztix](Weeztix)
         * **[Google Services](Google-General)**
+            * [Google Authentication](Google-Authentication)
           * [Google Sheets](Google-Sheets)
           * [Google Wallet](Google-Wallet)
-          * [Apple Wallet](Apple-Wallet)
+        * [Apple Authentication](Apple-Authentication)
+        * [Apple Wallet](Apple-Wallet)
 * **User Manual**
     * [Free Passes](Free-Passes)
+    * [Guest Passes](Guest-Passes)
     * [Managing Memberships](Managing-Memberships)
     * [Review Workflow](Review-Workflow)
     * [Scanner](Scanner)

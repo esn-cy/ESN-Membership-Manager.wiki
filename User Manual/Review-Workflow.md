@@ -1,72 +1,103 @@
 # Review Workflow
 
-The **Membership Dashboard** is the central hub for managing all incoming applications. From here, officers can review
-details, validate documents, and process memberships.
+The **Applications Dashboard** is the central hub for officers to review incoming applications, verify documents, crop
+face photos, and process memberships.
 
-**Path**: `/memberships/submissions`
+**Path**: `/memberships/applications` *(Requires `View Applications` permission)*
 
-## The Dashboard
+## The Applications Dashboard
 
-The dashboard displays a table of all applications.
+The dashboard displays a paginated table of all submitted applications with quick file preview buttons (`Proof`, `ID`,
+`Image`) and a **View** button to open the Review Modal.
 
-### Filters
+### Filters & Sorting
 
-You can filter the list to find specific applications:
+You can filter and sort the list to find specific applications:
 
 * **Search**: Matches Name, Surname, Email, ESNcard Number, or Pass Token.
-* **Status**: Filter by specific status (e.g., Pending, Approved).
-* **Type**: Check **ESNcard** or **Pass** to see only specific application types.
+* **Status**: Filter by dominant status (`Pending`, `Approved`, `Rejected`, `Paid`, `Issued`, `Delivered`).
+* **Type**: Check **ESNcard** and/or **Pass** to filter by application type.
+* **Sort by**: Sort by `Created Date`, `Date Paid`, or `ESNcard Number`.
+* **Sort order**: `Descending` (default) or `Ascending`.
 
 ## Reviewing an Application
 
-Click the **View** button next to any application to open the **Review Modal**. This window displays all applicant data
-without leaving the page.
+Click the **View** button next to any application to open the **Review Modal** (`/memberships/application/{id}/view`).
+This split-pane modal displays all applicant data and documents side by side without leaving the page.
 
-### 1. Document Verification
+### 1. Document Verification & Face Photo Cropping
 
-You can view a side-to-side view of an application and uploaded documents directly in the browser by clicking the `View`
-link.
+On the **left pane**, switch between uploaded documents using the buttons at the bottom:
 
-On the left side of the popup you can find all the uploaded documents:
+* **Proof of Status**: Verify the applicant's mobility or volunteer status *(not shown if automatically verified via ESN
+  Accounts)*.
+* **ID Document**: Verify the applicant's identity *(not shown if automatically verified via [Didit](Didit))*.
+* **Face Photo**: Verify the photo is suitable for an ESNcard.
+    * **Interactive Cropping**: If you have `Edit Application` permission, click the **Crop** button on the Face Photo
+      to crop it to a `3:4` aspect ratio directly in the modal. Clicking the checkmark saves the cropped `600x800` JPG
+      immediately.
 
-* **Proof of Mobility**: Verify their mobility status.
-* **ID Document**: Verify their identity.
-* **Profile Photo**: Ensure the photo is suitable for an ESNcard.
-
-On the right side you'll find the application fields that were submitted.
+On the **right pane**, inspect all submitted application fields.
 
 > [!WARNING]
-> **ESNer Discount**: If price differentiation is enabled, double-check the **Mobility Status** field. Ensure that only
-> valid ESN Volunteers/Alumni are granted this status, as approved applications will receive the discounted payment
+> **ESNer Discount**: Double-check the **Mobility Status** field when it was not automatically verified via ESN
+> Accounts. Approved applications with `ESN Volunteer` or `ESN Alumnus` receive the discounted ESNer Stripe payment
 > link.
 
-### 2. Processing Actions
+### 2. Editing Application Details
 
-Use the buttons at the bottom of the modal to process the application:
+If `Edit Application` permission is granted, non-verified fields can be edited directly in the modal to fix typos before
+approval:
 
-* **Approve**:
-    * **Effect**: Generates a Free Pass (token) immediately.
-    * **Email**: Sends the "Approved" email with the pass and (if applicable) a payment link for the ESNcard.
+1. Check the **Edit** checkbox next to the field(s) you want to change.
+2. Update the value in the input field.
+3. Click **Save Changes**.
+
+> [!NOTE]
+> Fields verified automatically via **Email**, **Didit**, or **ESN Accounts** are locked as read-only—except
+> **Nationality**, which remains editable if Didit returned `Undetermined` (applications cannot be approved while
+> Nationality is `Undetermined`).
+
+### 3. Processing Actions
+
+Use the footer buttons to process the application:
+
+* **Approve** *(Requires `Approve Application` permission)*:
+    * **Checks**: Ensures Nationality is not `Undetermined`, and (if an ESNcard was requested) verifies at least one
+      unassigned ESNcard number is available in inventory.
+    * **Effect**: Generates a 32-character Free Pass token, creates a Stripe Payment Link (if ESNcard was requested),
+      and pushes the Free Pass coupon to Weeztix (if configured).
+    * **Email**: Sends the approval email with the Free Pass token, wallet links, and (if applicable) the ESNcard
+      payment link.
     * **Status Change**: `Pending` -> `Approved`.
 
-* **Decline**:
-    * **Effect**: Rejects the application.
-    * **Email**: Sends a rejection email.
-    * **Status Change**: `Pending` -> `Declined`.
+* **Reject** *(Requires `Reject Application` permission)*:
+    * Opens the **Reject Application** dialog where you select one or more categorised reasons:
+        * **Proof of Status**: `Invalid Document`, `Unreadable Document`
+        * **ID Document**: `Invalid Document`, `Unreadable Document`
+        * **Face Photo**: `Invalid Image`, `Rotated Image`, `Cropped Image`, `Blurry Image`
+        * **Status Eligibility**: `Local Student`, `Ineligible to any Category`
+        * **Other**: `Duplicate Application`, `Other Reason`
+    * **Effect**: Records the structured rejection status and sends a rejection email listing the selected reasons. For
+      fixable reasons, the applicant can log in to `/memberships/dashboard` to correct their details or upload
+      replacement documents.
+    * **Status Change**: `Pending` -> `Rejected`.
 
-## Editing Data
-
-If `Edit Submission` permission is granted, fields within the Review Modal become editable. You can correct typos in
-names or dates before approving.
-
-1. Click the `Edit` checkbox to enable editing.
-2. Change the value in the text field.
-3. Click **Save Changes**.
+* **View ESNcard** *(Shown for `Paid` applications)*:
+    * Opens a popup preview of the member's ESNcard (`/memberships/applications/{id}/esncard`).
 
 ## Bulk Actions
 
-You can process multiple applications at once from the main dashboard list.
+Process multiple applications at once from the main dashboard list:
 
 1. **Select** the checkboxes next to the applications you want to process.
-2. **Choose an Action** from the dropdown menu above the table (e.g., *Approve Submissions*).
+2. **Choose an Action** from the **Actions** dropdown (options shown depend on your permissions):
+    * *Approve Application*
+    * *Reject Application*
+    * *Delete Application*
+    * *Mark Application as Paid*
+    * *Issue Cards*
+    * *Deliver Cards*
+    * *Blacklist Application*
+    * *Generate ESNcard Pictures PDF*
 3. Click **Apply to selected items**.
