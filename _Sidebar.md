@@ -12,8 +12,9 @@
             * [Google Authentication](Google-Authentication)
           * [Google Sheets](Google-Sheets)
           * [Google Wallet](Google-Wallet)
-        * [Apple Authentication](Apple-Authentication)
-        * [Apple Wallet](Apple-Wallet)
+        * Apple
+            * [Apple Authentication](Apple-Authentication)
+            * [Apple Wallet](Apple-Wallet)
 * **User Manual**
     * [Free Passes](Free-Passes)
     * [Guest Passes](Guest-Passes)
