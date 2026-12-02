@@ -81,6 +81,11 @@ Registered in `esn_membership_manager.services.yml`:
   Extends `AppleServiceBase` (Omnia) for Sign in with Apple, `.pkpass` signing (`ESNcard`, `FreePass`, `GuestPass`), and
   APNs push notifications.
 
+* **`plugin.manager.membership_dashboard_section`** (`DashboardSectionManager`):
+
+  Drupal `DefaultPluginManager` discovering `#[DashboardSection]` plugins under `Plugin\DashboardSection` for the Member
+  Self-Service Dashboard.
+
 ## Private File Storage (`membership://`)
 
 * Implemented by `MembershipStreamWrapper` (`stream_wrapper.membership`), storing files outside the web root in
@@ -101,6 +106,21 @@ Bulk and single-item status transitions are implemented as Drupal `@Action` plug
 * `esn_membership_manager_deliver` (`DeliverCard`)
 * `esn_membership_manager_blacklist` (`BlacklistApplication`)
 * `esn_membership_manager_approve_guest` (`ApproveGuestPass`)
+
+## Dashboard Section Plugins
+
+The Member Self-Service Dashboard (`/memberships/dashboard`) is assembled dynamically from PHP `#[DashboardSection]`
+attribute plugins under `src/Plugin/DashboardSection/`, managed by `DashboardSectionManager`:
+
+* `application` (`ApplicationSection`, weight `10`) — Personal/mobility details, inline editing, and document
+  re-uploads.
+* `wallet` (`WalletSection`, weight `20`) — Google Wallet and Apple Wallet pass links.
+* `guest` (`GuestPassSection`, weight `30`) — Active Guest Passes table and request form.
+
+Companion modules can contribute additional sections, sidebar navigation entries, overview Quick Actions, and
+interactive form actions using the built-in UI builders. See **[Dashboard Extensions](Dashboard-Extensions)** for the
+full developer
+guide.
 
 ## Email Templates
 

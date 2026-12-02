@@ -50,19 +50,21 @@ ESNcards, Free Passes, and Guest Passes effectively.
 
 * [Architecture](Architecture) - Entities, services, stream wrappers, and database schema.
 * [API & Hooks](API) - REST/JSON endpoints, Apple Wallet Web Service, and Drupal hooks.
+* [Dashboard Extensions](Dashboard-Extensions) - Building pluggable Member Dashboard sections with `#[DashboardSection]`
+  and UI builders.
 
 ## 🌟 Key Features
 
-| Feature                    | Description                                                                                      |
-|:---------------------------|:-------------------------------------------------------------------------------------------------|
-| **Applications Dashboard** | Centralized officer view to filter, sort, review, crop photos, and bulk-process applications.    |
-| **Member Dashboard**       | Self-service portal for applicants to check status, fix rejected docs, and request Guest Passes. |
-| **Automated Verification** | Online identity verification via Didit, ESNer verification via ESN Accounts, and email/SSO auth. |
-| **Three-Tier Pass System** | Supports physical/digital **ESNcards**, **Free Passes**, and single-use **Guest Passes**.        |
-| **ESNcard Backlog System** | Automatically queues paid ESNcards when stock runs out and fulfills them as new cards are added. |
-| **Digital Wallets**        | Native **Google Wallet** and **Apple Wallet** passes with live push updates and deletion.        |
-| **GDPR Compliance**        | Automated cron retention deletes sensitive docs after 14 days and anonymizes PII after 1 year.   |
-| **Secure Documents**       | Private `membership://` stream wrapper with role-based access control for uploaded files.        |
+| Feature                    | Description                                                                                                        |
+|:---------------------------|:-------------------------------------------------------------------------------------------------------------------|
+| **Applications Dashboard** | Centralized officer view to filter, sort, review, crop photos, and bulk-process applications.                      |
+| **Member Dashboard**       | Self-service portal with collapsible sidebar nav for status tracking, doc fixes, Guest Passes, and module plugins. |
+| **Automated Verification** | Online identity verification via Didit, ESNer verification via ESN Accounts, and email/SSO auth.                   |
+| **Three-Tier Pass System** | Supports physical/digital **ESNcards**, **Free Passes**, and single-use **Guest Passes**.                          |
+| **ESNcard Backlog System** | Automatically queues paid ESNcards when stock runs out and fulfills them as new cards are added.                   |
+| **Digital Wallets**        | Native **Google Wallet** and **Apple Wallet** passes with live push updates and deletion.                          |
+| **GDPR Compliance**        | Automated cron retention deletes sensitive docs after 14 days and anonymizes PII after 1 year.                     |
+| **Secure Documents**       | Private `membership://` stream wrapper with role-based access control for uploaded files.                          |
 
 ## 🆘 Support
 

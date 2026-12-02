@@ -133,3 +133,13 @@ Defined in `esn_membership_manager.module`:
 
   Flattens the `Membership` main menu category into a single top-level **Membership Form** link for users who only have
   access to apply.
+
+---
+
+## Alter Hooks Exposed
+
+* **`hook_membership_dashboard_section_info_alter(array &$definitions)`**:
+
+  Invoked by `DashboardSectionManager` (`plugin.manager.membership_dashboard_section`) when building cached
+  `#[DashboardSection]`plugin definitions, allowing modules to reorder section weights, override sidebar icons/labels,
+  or remove sections. See **[Dashboard Extensions](Dashboard-Extensions)** for details.

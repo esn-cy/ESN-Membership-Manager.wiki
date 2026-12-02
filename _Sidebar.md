@@ -24,5 +24,6 @@
 * **Developer Guide**
     * [Architecture](Architecture)
     * [API & Hooks](API)
+    * [Dashboard Extensions](Dashboard-Extensions)
 * **Support**
     * [FAQ](FAQ)
